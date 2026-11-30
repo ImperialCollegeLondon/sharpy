@@ -309,7 +309,7 @@ class Modal(BaseSolver):
             freq_natural = freq_natural[order]
             eigenvalues = eigenvalues[order]
 
-            include = np.ones((2*NumLambda,), dtype=np.bool)
+            include = np.ones((2*NumLambda,), dtype=bool)
             ii = 0
             tol_rel = np.finfo(float).eps * freq_damped[ii]
             while ii < 2*NumLambda:

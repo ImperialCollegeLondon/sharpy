@@ -130,10 +130,10 @@ setup(
     #     ],
     python_requires=">=3.8",
     install_requires=[
-        "numpy<2.0",
+        "numpy",
         "configobj",
         "h5py",
-        "scipy<1.14.0",
+        "scipy",
         "sympy",
         "matplotlib",
         "colorama",

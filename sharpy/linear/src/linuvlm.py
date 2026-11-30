@@ -1031,7 +1031,7 @@ class Dynamic(Static):
         Nk = len(kv)
         kvdt = kv * self.SS.dt
         zv = np.cos(kvdt) + 1.j * np.sin(kvdt)
-        Yfreq = np.empty((self.SS.outputs, self.SS.inputs, Nk,), dtype=np.complex_)
+        Yfreq = np.empty((self.SS.outputs, self.SS.inputs, Nk,), dtype=np.complex128)
 
         for kk in range(Nk):
 
@@ -1288,12 +1288,12 @@ class Dynamic(Static):
         wv = np.concatenate((wv_low, wv_high)) * self.SS.dt
         zv = np.cos(kvdt) + 1.j * np.sin(kvdt)
 
-        Qobs = np.zeros((self.SS.states, self.SS.outputs), dtype=np.complex_)
+        Qobs = np.zeros((self.SS.states, self.SS.outputs), dtype=np.complex128)
         Zc = np.zeros((self.SS.states, 2 * self.SS.inputs * len(kvdt)), )
         Zo = np.zeros((self.SS.states, 2 * self.SS.outputs * Nk_low), )
 
         if DictBalFreq['get_frequency_response']:
-            self.Yfreq = np.empty((self.SS.outputs, self.SS.inputs, Nk_low,), dtype=np.complex_)
+            self.Yfreq = np.empty((self.SS.outputs, self.SS.inputs, Nk_low,), dtype=np.complex128)
             self.kv = kv_low
 
         for kk in range(len(kvdt)):
@@ -1356,7 +1356,7 @@ class Dynamic(Static):
 
             Eye_star = libsp.csc_matrix(
                 (zinv * np.ones((K_star,)), (range(K_star), range(K_star))),
-                shape=(K_star, K_star), dtype=np.complex_)
+                shape=(K_star, K_star), dtype=np.complex128)
             Qobs[ii01, :] = libsp.solve(
                 Eye_star - self.SS.A[K:K + K_star, K:K + K_star].T,
                 np.dot(Pw.T, Qobs[ii00, :] + \
@@ -2106,7 +2106,7 @@ class DynamicBlock(Dynamic):
         Nk = len(kv)
         kvdt = kv * self.SS.dt
         zv = np.cos(kvdt) + 1.j * np.sin(kvdt)
-        Yfreq = np.empty((self.SS.outputs, self.SS.inputs, Nk,), dtype=np.complex_)
+        Yfreq = np.empty((self.SS.outputs, self.SS.inputs, Nk,), dtype=np.complex128)
 
         for kk in range(Nk):
 
@@ -2322,12 +2322,12 @@ class DynamicBlock(Dynamic):
         wv = np.concatenate((wv_low, wv_high)) * self.SS.dt
         zv = np.cos(kvdt) + 1.j * np.sin(kvdt)
 
-        Qobs = np.zeros((self.SS.states, self.SS.outputs), dtype=np.complex_)
+        Qobs = np.zeros((self.SS.states, self.SS.outputs), dtype=np.complex128)
         Zc = np.zeros((self.SS.states, 2 * self.SS.inputs * len(kvdt)), )
         Zo = np.zeros((self.SS.states, 2 * self.SS.outputs * Nk_low), )
 
         if DictBalFreq['get_frequency_response']:
-            self.Yfreq = np.empty((self.SS.outputs, self.SS.inputs, Nk_low,), dtype=np.complex_)
+            self.Yfreq = np.empty((self.SS.outputs, self.SS.inputs, Nk_low,), dtype=np.complex128)
             self.kv = kv_low
 
         for kk in range(len(kvdt)):
@@ -2397,7 +2397,7 @@ class DynamicBlock(Dynamic):
             # solve wake
             Eye_star = libsp.csc_matrix(
                 (zval * np.ones((K_star,)), (range(K_star), range(K_star))),
-                shape=(K_star, K_star), dtype=np.complex_)
+                shape=(K_star, K_star), dtype=np.complex128)
             Qobs[ii01, :] = libsp.solve(
                 Eye_star - self.SS.A[1][1].T,
                 self.SS.C[0][1].T + np.dot(Pw.T, Qobs[ii00, :] + bp1 * Qobs[ii02, :]))
@@ -2662,7 +2662,7 @@ class Frequency(Static):
             ScalingFacts = ScalingDict
 
         for key in ScalingFacts:
-            ScalingFacts[key] = np.float(ScalingFacts[key])
+            ScalingFacts[key] = float(ScalingFacts[key])
 
         ScalingFacts['time'] = ScalingFacts['length'] / ScalingFacts['speed']
         ScalingFacts['circulation'] = ScalingFacts['speed'] * ScalingFacts['length']
@@ -2874,7 +2874,7 @@ class Frequency(Static):
         Nk = len(kv)
         kvdt = kv * self.dt
         zv = np.cos(kvdt) + 1.j * np.sin(kvdt)
-        Yfreq = np.empty((self.outputs, self.inputs, Nk,), dtype=np.complex_)
+        Yfreq = np.empty((self.outputs, self.inputs, Nk,), dtype=np.complex128)
 
         ### loop frequencies
         for kk in range(Nk):
@@ -3040,7 +3040,7 @@ def get_Cw_cpx(MS, K, K_star, zval, settings=None):
             K0tot += MS.KK[ss]
             K0totstar += MS.KK_star[ss]
 
-    return libsp.csc_matrix((valvec, (iivec, jjvec)), shape=(K_star, K), dtype=np.complex_)
+    return libsp.csc_matrix((valvec, (iivec, jjvec)), shape=(K_star, K), dtype=np.complex128)
 
 
 def get_Cw_cpx_coef_cfl_n1(cfl, zval):
