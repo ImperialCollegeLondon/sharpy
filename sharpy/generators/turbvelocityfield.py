@@ -500,7 +500,7 @@ class TurbVelocityField(generator_interface.BaseGenerator):
                                                         self.grid_data['initial_z_grid'],
                                                         i_dim=i_dim))
             else:
-                raise Error('i_cache has to be 0 or 1')
+                raise ValueError('i_cache has to be 0 or 1')
         return interpolator
 
     @staticmethod

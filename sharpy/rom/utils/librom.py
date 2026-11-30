@@ -1189,7 +1189,7 @@ def eigen_dec(A, B, C, dlti=True, N=None, eigs=None, UR=None, URinv=None,
     if URinv is None:
         try:
             URinv = np.linalg.inv(UR)
-        except LinAlgError:
+        except np.linalg.LinAlgError:
             print('The A matrix can not be diagonalised as does not admit ' \
                   'linearly independent eigenvectors')
 
