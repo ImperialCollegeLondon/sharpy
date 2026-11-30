@@ -59,17 +59,10 @@ class NonLinearDynamic(_BaseStructural):
 
 
     def run(self, **kwargs):
-        prescribed_motion = False
-        try:
-            prescribed_motion = self.settings['prescribed_motion']
-        except KeyError:
-            pass
-        if prescribed_motion is True:
-            cout.cout_wrap('Running non linear dynamic solver...', 2)
-            xbeamlib.cbeam3_solv_nlndyn(self.data.structure, self.settings)
-        else:
-            cout.cout_wrap('Running non linear dynamic solver with RB...', 2)
-            xbeamlib.xbeam_solv_couplednlndyn(self.data.structure, self.settings)
+        if self.settings.get('prescribed_motion') is True:
+            raise NotImplementedError('prescribed_motion is not supported, use NonLinearDynamicPrescribedStep')
+        cout.cout_wrap('Running non linear dynamic solver with RB...', 2)
+        xbeamlib.xbeam_solv_couplednlndyn(self.data.structure, self.settings)
 
         self.data.ts = self.settings['num_steps']
         cout.cout_wrap('...Finished', 2)
