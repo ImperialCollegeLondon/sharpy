@@ -1,5 +1,6 @@
 # SHARPy v2.4 Installation Guide
-__Last revision 29 March 2025__
+
+__Last revision 12 October 2026__
 
 The following step by step tutorial will guide you through the installation process of SHARPy. This is the updated process valid from v2.3.
 
@@ -8,7 +9,6 @@ The following step by step tutorial will guide you through the installation proc
 __Operating System Requirements__
 
 SHARPy is being developed and tested on the following operating systems:
-* CentOS 7 and CentOS 8
 * Ubuntu 22.04 LTS
 * Debian 12
 * MacOS Mojave and Catalina (Intel)
