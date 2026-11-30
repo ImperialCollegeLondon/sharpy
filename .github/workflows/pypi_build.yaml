@@ -23,7 +23,7 @@ jobs:
   create-pypi-image:
     name: >-
       Create .whl 🛞 from SHARPy distribution
-    runs-on: ubuntu-20.04
+    runs-on: ubuntu-24.04
     env:
       python-version-chosen: "3.10.8"
     permissions:
@@ -31,15 +31,15 @@ jobs:
       packages: write
 
     steps:
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
       - name: Set up Python ${{ env.python-version-chosen }}
-        uses: actions/setup-python@v2
+        uses: actions/setup-python@v5
         with:
           python-version: ${{ env.python-version-chosen }}
       - name: Set up GCC
         uses: egor-tensin/setup-gcc@v1
         with:
-          version: 7
+          version: 10
           platform: x64
       - name: Pre-Install dependencies
         run: |
