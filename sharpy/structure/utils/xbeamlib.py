@@ -1061,7 +1061,7 @@ def cbeam3_asbly_static(beam, tstep, settings, iLoadStep):
     # xbopts.NewmarkDamp = settings['newmark_damp']
     xbopts.gravity_on = ct.c_bool(settings['gravity_on'])
     xbopts.gravity = ct.c_double(settings['gravity'])
-    gravity_vector = np.dot(beam.timestep_info[ts].cag(), settings['gravity_dir'])
+    gravity_vector = np.dot(tstep.cag(), settings['gravity_dir'])
     xbopts.gravity_dir_x = ct.c_double(gravity_vector[0])
     xbopts.gravity_dir_y = ct.c_double(gravity_vector[1])
     xbopts.gravity_dir_z = ct.c_double(gravity_vector[2])
