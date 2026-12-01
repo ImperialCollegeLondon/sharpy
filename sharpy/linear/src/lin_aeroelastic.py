@@ -101,7 +101,7 @@ class LinAeroEla():
                                       'Trying to read it from 'StaticCoupled'.")
             rho = data.settings['StaticCoupled']['aero_solver_settings']['rho']
             if type(rho) == str:
-                rho = np.float(rho)
+                rho = float(rho)
  
         self.tsaero.rho = rho
         # --- backward compatibility

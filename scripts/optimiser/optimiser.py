@@ -578,7 +578,7 @@ def get_ground_clearance(data):
     timestep it happened at.
     """
     structure = data.structure
-    min_clear = np.PINF
+    min_clear = np.inf
     ts_min_clear = None
     for ts, tstep in enumerate(structure.timestep_info):
         try:
