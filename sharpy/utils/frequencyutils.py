@@ -5,6 +5,7 @@ import warnings
 
 import numpy as np
 import scipy.linalg as sclalg
+from scipy.integrate import trapezoid
 
 from sharpy.utils import cout_utils as cout
 import sharpy.linear.src.libss as libss
@@ -199,7 +200,7 @@ def l2norm(y_freq, wv, **kwargs):
 
     for i in range(len(freq_range)):
         h2[i] = frobenius_norm(y_freq[:, :, i]) ** 2
-    integral_h2 = np.sqrt(np.max(np.trapz(h2, freq_range)))
+    integral_h2 = np.sqrt(np.max(trapezoid(h2, freq_range)))
 
     return integral_h2
 

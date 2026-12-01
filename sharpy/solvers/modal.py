@@ -269,8 +269,8 @@ class Modal(BaseSolver):
         if self.settings['use_undamped_modes']:
 
             # Solve for eigenvalues (with unit eigenvectors)
-            eigenvalues,eigenvectors=np.linalg.eig(
-                                       np.linalg.solve(FullMglobal,FullKglobal))
+            eigenvalues,eigenvectors=map(np.real_if_close, np.linalg.eig(
+                                       np.linalg.solve(FullMglobal,FullKglobal)))
             eigenvectors_left=None
             # Define vibration frequencies and damping
             freq_natural = np.sqrt(eigenvalues)
@@ -309,7 +309,7 @@ class Modal(BaseSolver):
             freq_natural = freq_natural[order]
             eigenvalues = eigenvalues[order]
 
-            include = np.ones((2*NumLambda,), dtype=np.bool)
+            include = np.ones((2*NumLambda,), dtype=bool)
             ii = 0
             tol_rel = np.finfo(float).eps * freq_damped[ii]
             while ii < 2*NumLambda:
