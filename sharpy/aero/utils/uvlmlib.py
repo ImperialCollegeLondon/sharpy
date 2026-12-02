@@ -209,7 +209,7 @@ class FlightConditions(ct.Structure):
 
     def set_flight_conditions(self, rho, vec_u_inf):
         self.rho = rho
-        self.uinf = np.ctypeslib.as_ctypes(np.linalg.norm(vec_u_inf))
+        self.uinf = np.linalg.norm(vec_u_inf)
         self.uinf_direction = np.ctypeslib.as_ctypes(vec_u_inf/self.uinf)
 
 

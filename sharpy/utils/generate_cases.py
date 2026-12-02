@@ -295,7 +295,7 @@ def get_mu0_from_camber(x, y):
     f2 = (1. - 2*xc)/np.sqrt(xc*(1. - xc))
     int = yc*f2
 
-    return scipy.integrate.trapz(int, xc)
+    return scipy.integrate.trapezoid(int, xc)
 
 
 def list_methods(class_instance, print_info=True, clean=True):

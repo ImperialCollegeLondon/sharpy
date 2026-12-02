@@ -77,7 +77,7 @@ class TestFloatingForces(unittest.TestCase):
         for i in range(npoints):
             for icol in range(4):
                 of_value = np.interp(xf_list[i], of_results[:, 0], of_results[:, icol])
-                error = np.abs((np.round_(output[i, icol], 1) - of_value)/of_value)
+                error = np.abs((np.round(output[i, icol], 1) - of_value)/of_value)
                 self.assertLess(error, 0.1)
                 
         save_txt = False
@@ -119,12 +119,12 @@ class TestFloatingForces(unittest.TestCase):
         xi[0, 0] = 1. + 0j
         xi[1, 0] = 1. + 0j
         w_xi = np.array([0., 4.])
-        wave_force = np.zeros((ntime_steps, nrealisations), dtype=np.complex)
+        wave_force = np.zeros((ntime_steps, nrealisations), dtype=complex)
         for ireal in range(nrealisations):
             wave_force[:, ireal] = ff.time_wave_forces(Tp, Hs, dt, time, xi, w_xi)[:, 0] # Keep only on dimension
     
         # Compute the spectrum of the realisations
-        ns = np.zeros((ntime_steps//2, nrealisations), dtype=np.complex)
+        ns = np.zeros((ntime_steps//2, nrealisations), dtype=complex)
         for ireal in range(nrealisations):
             ns[:, ireal] = dt/ntime_steps*np.abs(fft(wave_force[:, ireal])[:ntime_steps//2])**2
             ns[1:, ireal] *= 2

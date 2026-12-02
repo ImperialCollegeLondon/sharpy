@@ -4,6 +4,7 @@ import ctypes as ct
 import os
 from scipy.fft import fft, ifft
 from scipy.interpolate import interp1d
+from scipy.integrate import trapezoid
 from control import forced_response, TransferFunction
 
 import sharpy.utils.cout_utils as cout
@@ -162,7 +163,7 @@ def wave_radiation_damping(K, qdot, it, dt):
     """
     qdot_int = np.zeros((6,))
     for idof in range(6):
-        qdot_int[idof] = np.trapz(np.arange(0, it + 1, 1)*dt, qdot[0:it, idof])
+        qdot_int[idof] = trapezoid(np.arange(0, it + 1, 1)*dt, qdot[0:it, idof])
 
     return np.dot(K, qdot_int)
 
@@ -318,7 +319,7 @@ def noise_freq_1s(w):
     sigma = 1. #/np.sqrt(2)
     nomega = w.shape[0]
 
-    wn = np.zeros((nomega, ), dtype=np.complex)
+    wn = np.zeros((nomega, ), dtype=complex)
     u1 = np.random.random(size=nomega) #+ 0j
     u2 = np.random.random(size=nomega) #+ 0j
     wn[0] = 0. + 0j
@@ -734,7 +735,7 @@ class FloatingForces(generator_interface.BaseGenerator):
         self.omega = w
         self.nomega_2s = nomega_2s
 
-        self.xi_interp = np.zeros((nomega, 6), dtype=np.complex)
+        self.xi_interp = np.zeros((nomega, 6), dtype=complex)
         for iomega in range(nomega):
             for idim in range(6):
                 self.xi_interp[iomega, idim] = np.interp(self.omega[iomega], w_xi, xi[:, idim])
@@ -746,7 +747,7 @@ class FloatingForces(generator_interface.BaseGenerator):
         """
 
         # Compute the two-sided spectrum
-        force_freq_2s = np.zeros((self.nomega_2s, 6), dtype=np.complex)
+        force_freq_2s = np.zeros((self.nomega_2s, 6), dtype=complex)
         for idim in range(6):
             for iomega in range(self.omega.shape[0]):
                 k = self.omega[iomega]**2/grav

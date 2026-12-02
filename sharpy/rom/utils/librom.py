@@ -935,7 +935,7 @@ def balfreq(SS, DictBalFreq):
     Zo = np.zeros((SS.states, 2 * SS.outputs * Nk_low), )
 
     if DictBalFreq['get_frequency_response']:
-        Yfreq = np.empty((SS.outputs, SS.inputs, Nk_low,), dtype=np.complex_)
+        Yfreq = np.empty((SS.outputs, SS.inputs, Nk_low,), dtype=np.complex128)
         kv = kv_low
 
     for kk in range(len(kvdt)):

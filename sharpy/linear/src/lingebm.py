@@ -1212,7 +1212,7 @@ class FlexDynamic():
                     cout.cout_wrap('Warning, projecting system with damping onto undamped modes')
 
             # Eigenvalues are purely complex - only the complex part is calculated
-            eigenvalues, eigenvectors = np.linalg.eig(np.linalg.solve(self.Mstr, self.Kstr))
+            eigenvalues, eigenvectors = map(np.real_if_close, np.linalg.eig(np.linalg.solve(self.Mstr, self.Kstr)))
 
             omega = np.sqrt(eigenvalues)
             order = np.argsort(omega)[:self.Nmodes]
