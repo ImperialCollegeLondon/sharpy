@@ -75,7 +75,7 @@ def generate_fem_file(route, case_name, num_elem, num_node_elem=3):
     boundary_conditions[-1] = -1
 
     # beam number
-    beam_number = np.zeros((num_elem, 1), dtype=int)
+    beam_number = np.zeros((num_elem, ), dtype=int)
 
     # new app forces scheme (only follower)
     app_forces = np.zeros((num_node, 6))

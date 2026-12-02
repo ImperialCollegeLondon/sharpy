@@ -206,7 +206,7 @@ class Ttail_3beams():
         # vtp:  0
         # htpL: 1
         # htpR: 2
-        beam_number=np.zeros((num_elem_tot),dtype=np.int)
+        beam_number=np.zeros((num_elem_tot),dtype=int)
         beam_number[            :num_elem_vtp]=0                   # vtp
         beam_number[num_elem_vtp:num_elem_vtp+num_elem_htpL]=1     # htp L
         beam_number[-num_elem_htpR:]=2                             # htp R
@@ -318,7 +318,7 @@ class Ttail_3beams():
 
         ### Generate aerofoil profiles.
         # only flat plate
-        airfoil_distribution=np.zeros((num_elem_tot,3),dtype=np.int)
+        airfoil_distribution=np.zeros((num_elem_tot,3),dtype=int)
         Airfoils_surf=[]
         Airfoils_surf.append(np.column_stack(geo_utils.generate_naca_camber(0,2)))
         # # vtp
@@ -353,7 +353,7 @@ class Ttail_3beams():
         for ee in self.conn_surf_vtp:
             for nn in [0,1,2]:
                 nn_loc=self.conn_loc[nn]
-                eta=np.float(nn_count+nn)/(num_nodes_vtp-1)
+                eta=float(nn_count+nn)/(num_nodes_vtp-1)
                 chord[ee,nn_loc]=(1.-eta)*self.chord_vtp_root+eta*self.chord_htp_root
                 sweep[ee,nn_loc]=eta*np.pi/180.*(-self.alpha_htp_deg)
             nn_count+=2
@@ -363,7 +363,7 @@ class Ttail_3beams():
         for ee in self.conn_surf_htpL:
             for nn in [0,1,2]:
                 nn_loc=self.conn_loc[nn]
-                eta=np.float(nn_count+nn)/(num_nodes_htpL-1)
+                eta=float(nn_count+nn)/(num_nodes_htpL-1)
                 chord[ee,nn_loc]=(1.-eta)*self.chord_htp_tip+eta*self.chord_htp_root
                 nn_count+=1
         # htpR
@@ -372,7 +372,7 @@ class Ttail_3beams():
         for ee in self.conn_surf_htpR:
             for nn in [0,1,2]:
                 nn_loc=self.conn_loc[nn]
-                eta=np.float(nn_count+nn)/(num_nodes_htpR-1)
+                eta=float(nn_count+nn)/(num_nodes_htpR-1)
                 chord[ee,nn_loc]=(1.-eta)*self.chord_htp_root+eta*self.chord_htp_tip
                 nn_count+=1
 

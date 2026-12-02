@@ -354,9 +354,9 @@ def xbeam_solv_couplednlndyn(beam, settings):
         raise Exception('couplednlndyn did not converge')
 
     for_pos = np.zeros_like(for_vel)
-    for_pos[:, 0] = sc.integrate.cumtrapz(for_vel[:, 0], dx=dt.value, initial=0)
-    for_pos[:, 1] = sc.integrate.cumtrapz(for_vel[:, 1], dx=dt.value, initial=0)
-    for_pos[:, 2] = sc.integrate.cumtrapz(for_vel[:, 2], dx=dt.value, initial=0)
+    for_pos[:, 0] = sc.integrate.cumulative_trapezoid(for_vel[:, 0], dx=dt.value, initial=0)
+    for_pos[:, 1] = sc.integrate.cumulative_trapezoid(for_vel[:, 1], dx=dt.value, initial=0)
+    for_pos[:, 2] = sc.integrate.cumulative_trapezoid(for_vel[:, 2], dx=dt.value, initial=0)
 
     glob_pos_def = np.zeros_like(pos_def_history)
     for it in range(n_tsteps.value):
