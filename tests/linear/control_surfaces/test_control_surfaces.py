@@ -10,7 +10,7 @@ import pickle
 class TestGolandControlSurface(unittest.TestCase):
 
 
-    def setup(self):
+    def setup(self, yaw=0.):
         self.deflection_degrees = 5
         # Problem Set up
         u_inf = 1.
@@ -44,6 +44,7 @@ class TestGolandControlSurface(unittest.TestCase):
                                         Mstar_fact=M_star_fact,
                                         u_inf=u_inf,
                                         alpha=alpha_deg,
+                                        yaw=yaw,
                                         cs_deflection=[0, 0],
                                         rho=rho,
                                         sweep=0,
@@ -225,10 +226,13 @@ class TestGolandControlSurface(unittest.TestCase):
                 self.data = pickle.load(f)
 
     def test_control_surface(self):
-        self.setup()
+        for yaw in (0., 10.):
+            self.setup(yaw)
+            self.check_deflection(yaw)
 
+    def check_deflection(self, yaw):
         for i_surf in range(2):
-            with self.subTest(i_surf=i_surf):
+            with self.subTest(yaw=yaw, i_surf=i_surf):
                 zeta = self.data.aero.timestep_info[-1].zeta[i_surf]
                 zeta0 = self.data.linear.tsaero0.zeta[i_surf]
 
