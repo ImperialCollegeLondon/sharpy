@@ -433,7 +433,7 @@ def flat_plate_analytical(kv, x_ea_perc, x_fh_perc, input_seq, output_seq,
     Nout = len(output_seq)
     Nin = len(input_seq)
     Nk = len(kv)
-    Yfreq_an = np.zeros((Nout, Nin, Nk), dtype=np.complex)
+    Yfreq_an = np.zeros((Nout, Nin, Nk), dtype=complex)
 
     # Get Theodorsen solutions
     CLtheo = theo_CL_freq_resp(kv, x_ea_perc, x_fh_perc)

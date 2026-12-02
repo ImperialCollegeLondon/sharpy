@@ -59,6 +59,7 @@ import scipy.signal as scsig
 import scipy.linalg as scalg
 from sharpy.linear.utils.ss_interface import LinearVector, StateVariable, InputVariable, OutputVariable
 import scipy.interpolate as scint
+from scipy.integrate import trapezoid
 import h5py
 import sharpy.utils.h5utils as h5utils
 
@@ -1268,7 +1269,7 @@ def freqresp(SS, wv, dlti=True):
 
     Nw = len(wv)
 
-    Yfreq = np.empty((Ny, Nu, Nw,), dtype=np.complex_)
+    Yfreq = np.empty((Ny, Nu, Nw,), dtype=np.complex128)
     Eye = libsp.eye_as(SS.A)
     for ii in range(Nw):
         sol_cplx = libsp.solve(zv[ii] * Eye - SS.A, SS.B)
@@ -1844,7 +1845,7 @@ def Hnorm_from_freq_resp(gv, method):
     if method == 'H2':
         Nk = len(gv)
         gvsq = gv * gv.conj()
-        Gnorm = np.sqrt(np.trapz(gvsq / (Nk - 1.)))
+        Gnorm = np.sqrt(trapezoid(gvsq / (Nk - 1.)))
 
     elif method == 'Hinf':
         Gnorm = np.linalg.norm(gv, np.inf)

@@ -935,7 +935,7 @@ def balfreq(SS, DictBalFreq):
     Zo = np.zeros((SS.states, 2 * SS.outputs * Nk_low), )
 
     if DictBalFreq['get_frequency_response']:
-        Yfreq = np.empty((SS.outputs, SS.inputs, Nk_low,), dtype=np.complex_)
+        Yfreq = np.empty((SS.outputs, SS.inputs, Nk_low,), dtype=np.complex128)
         kv = kv_low
 
     for kk in range(len(kvdt)):
@@ -1189,9 +1189,10 @@ def eigen_dec(A, B, C, dlti=True, N=None, eigs=None, UR=None, URinv=None,
     if URinv is None:
         try:
             URinv = np.linalg.inv(UR)
-        except LinAlgError:
+        except np.linalg.LinAlgError:
             print('The A matrix can not be diagonalised as does not admit ' \
                   'linearly independent eigenvectors')
+            raise
 
     ### order eigenvalues/eigenvectors (or verify format)
     if order_by is None:

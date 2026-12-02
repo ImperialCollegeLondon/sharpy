@@ -298,7 +298,7 @@ class StaticCoupled(BaseSolver):
         self.current_residual = np.linalg.norm(self.data.structure.timestep_info[self.data.ts].pos)
         if self.print_info:
             forces = self.data.structure.timestep_info[self.data.ts].total_forces
-            res_print = np.NINF
+            res_print = -np.inf
             if (np.abs(self.current_residual - self.previous_residual) >
                 sys.float_info.epsilon*10):
                 res_print = np.log10(np.abs(self.current_residual - self.previous_residual)/self.initial_residual)

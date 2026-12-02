@@ -162,7 +162,7 @@ def read_group(Grp):
             N = len(MainLev) - 1
             list_ts = MainLev.copy()
             list_ts.remove('_read_as')
-            list_ts = np.sort(np.unique(np.array(list_ts, dtype=np.int)))
+            list_ts = np.sort(np.unique(np.array(list_ts, dtype=int)))
             if len(list_ts > 0):
                 for nn in range(list_ts[0] - 1):
                     Hinst.append('NoneType')

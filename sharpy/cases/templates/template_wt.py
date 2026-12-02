@@ -910,7 +910,7 @@ def generate_from_excel_type03(op_params,
     # Overhang
     tilt = gc.read_column_sheet_type01(excel_file_name, excel_sheet_parameters, 'ShftTilt')*deg2rad
     if not tilt == 0.:
-        raise NonImplementedError("Non-zero tilt not supported")
+        raise NotImplementedError("Non-zero tilt not supported")
     NodesOverhang = gc.read_column_sheet_type01(excel_file_name, excel_sheet_parameters, 'NodesOverhang')
     overhang_len = gc.read_column_sheet_type01(excel_file_name, excel_sheet_parameters, 'overhang')
     if NodesOverhang == 0:
