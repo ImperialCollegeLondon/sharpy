@@ -90,7 +90,7 @@ class LinControlSurfaceDeflector(object):
         Kvel = np.zeros((3 * linuvlm.Kzeta, n_control_surfaces))
         zeta0 = np.concatenate([tsaero0.zeta[i_surf].reshape(-1, order='C') for i_surf in range(n_surf)])
 
-        Cga = algebra.quat2rotation(tsstruct0.quat).T
+        Cga = algebra.quat2rotation(tsstruct0.quat)
         Cag = Cga.T
 
         # Initialise these parameters
