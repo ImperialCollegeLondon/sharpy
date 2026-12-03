@@ -279,7 +279,7 @@ class StaticTrim(BaseSolver):
             if self.settings['relaxation_factor']:
                 for i_dim in range(3):
                     self.input_history[self.i_iter][i_dim] = (self.input_history[self.i_iter][i_dim]*(1 - self.settings['relaxation_factor']) +
-                                                              self.input_history[self.i_iter][i_dim]*self.settings['relaxation_factor'])
+                                                              self.input_history[self.i_iter - 1][i_dim]*self.settings['relaxation_factor'])
 
             # evaluate
             (self.output_history[self.i_iter][0],
