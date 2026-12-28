@@ -239,14 +239,11 @@ class Aerogrid(Grid):
                         elif self.data_dict['control_surface_type'][i_control_surface] == 2:
                             control_surface_info['type'] = 'controlled'
 
+                            # deflection at the last stored time step, or the initial one if none has been set yet
                             try:
-                                old_deflection = self.data.aero.timestep_info[-1].control_surface_deflection[
-                                    i_control_surface]
-                            except AttributeError:
-                                try:
-                                    old_deflection = aero_tstep.control_surface_deflection[i_control_surface]
-                                except IndexError:
-                                    old_deflection = self.data_dict['control_surface_deflection'][i_control_surface]
+                                old_deflection = self.timestep_info[-1].control_surface_deflection[i_control_surface]
+                            except IndexError:
+                                old_deflection = self.data_dict['control_surface_deflection'][i_control_surface]
 
                             try:
                                 control_surface_info['deflection'] = aero_tstep.control_surface_deflection[
@@ -441,6 +438,7 @@ def generate_strip(node_info, airfoil_db, aligned_grid,
 
     # chord scaling
     strip_coordinates_b_frame *= node_info['chord']
+    cs_velocity *= node_info['chord']
 
     # twist transformation (rotation around x_b axis)
     if np.abs(node_info['twist']) > 1e-6:
@@ -462,18 +460,17 @@ def generate_strip(node_info, airfoil_db, aligned_grid,
         c_sweep = algebra.rotation3d_z(node_info['sweep'])
 
     # transformation from beam to beam prime (with sweep and twist)
+    if first_twist:
+        c_strip = np.dot(c_sweep, np.dot(Crot, Ctwist))
+    else:
+        c_strip = np.dot(Ctwist, np.dot(Crot, c_sweep))
+
     for i_M in range(node_info['M'] + 1):
-        if first_twist:
-            strip_coordinates_b_frame[:, i_M] = np.dot(c_sweep, np.dot(Crot,
-                                                                       np.dot(Ctwist,
-                                                                              strip_coordinates_b_frame[:, i_M])))
-        else:
-            strip_coordinates_b_frame[:, i_M] = np.dot(Ctwist, np.dot(Crot,
-                                                                      np.dot(c_sweep,
-                                                                             strip_coordinates_b_frame[:, i_M])))
+        strip_coordinates_b_frame[:, i_M] = np.dot(c_strip, strip_coordinates_b_frame[:, i_M])
         strip_coordinates_a_frame[:, i_M] = np.dot(Cab, strip_coordinates_b_frame[:, i_M])
 
-        cs_velocity[:, i_M] = np.dot(Cab, cs_velocity[:, i_M])
+        # the control surface velocity follows the same transformations as the coordinates
+        cs_velocity[:, i_M] = np.dot(Cab, np.dot(c_strip, cs_velocity[:, i_M]))
 
     # zeta_dot
     if calculate_zeta_dot:
