@@ -59,9 +59,10 @@ class LiftDistribution(BaseSolver):
         return self.data
 
     def lift_distribution(self, struct_tstep, aero_tstep):
-        # Force mapping
+        # Force mapping: add steady and unsteady forces surface by surface (both are lists with one array per surface)
+        aero_forces = [steady + unsteady for steady, unsteady in zip(aero_tstep.forces, aero_tstep.dynamic_forces)]
         forces = mapping.aero2struct_force_mapping(
-            aero_tstep.forces + aero_tstep.dynamic_forces,
+            aero_forces,
             self.data.aero.struct2aero_mapping,
             aero_tstep.zeta,
             struct_tstep.pos,
