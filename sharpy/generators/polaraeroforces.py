@@ -123,7 +123,7 @@ class PolarCorrection(generator_interface.BaseGenerator):
         self.n_node = self.structure.num_node
         self.rho = kwargs.get('rho')
         self.vortex_radius = kwargs.get('vortex_radius', 1e-6)
-        self.list_aoa_cl0 = self.settings['aoa_cl0']
+        self.list_aoa_cl0 = np.deg2rad(self.settings['aoa_cl0'])  # setting in deg, polars in rad
         self.cd_from_cl = self.settings['cd_from_cl']
         self.folder = kwargs.get('output_folder') + '/aoa_induced/'
 
@@ -246,24 +246,9 @@ class PolarCorrection(generator_interface.BaseGenerator):
 
                     # moment due to drag
                     arm = cgb.T.dot(ref_point - pos_g[inode])  # in B frame
-                    moment_polar_drag = algebra.cross3(c_bs.T.dot(arm), cd * dir_urel * coef)  # in S frame
+                    moment_polar_drag = algebra.cross3(c_bs.T.dot(arm),
+                                                       cd * coef * np.array([1., 0, 0]))  # in S frame, drag along x_s
                     moment_s += moment_polar_drag
-
-                    # Pitching moment
-                    if moment_from_polar:
-                        # The panels are shifted by 0.25 of a panel aft from the leading edge
-                        panel_shift = 0.25 * (aero_kstep.zeta[isurf][:, 1, i_n] - aero_kstep.zeta[isurf][:, 0, i_n])
-                        ref_point = aero_kstep.zeta[isurf][:, 0, i_n] + 0.25 * chord * dir_chord - panel_shift
-                        new_struct_forces[inode, 3:6] = c_bs.dot(moment_s)
-
-                        # viscous contribution (pure moment)
-                        moment_s[1] += cm * coef * chord
-
-
-                        # moment due to drag
-                        arm = cgb.T.dot(ref_point - pos_g[inode])  # in B frame
-                        moment_polar_drag = algebra.cross3(c_bs.T.dot(arm), cd * dir_urel * coef)  # in S frame
-                        moment_s += moment_polar_drag
 
                     # moment due to lift (if corrected)
                     if correct_lift and moment_from_polar:
@@ -351,7 +336,7 @@ class PolarCorrection(generator_interface.BaseGenerator):
         """
          Computes the angle of attack for which zero lift is achieved for every airfoil
         """
-        self.list_aoa_cl0 = np.zeros((len(aerogrid.data_dict['airfoils']),1))
+        self.list_aoa_cl0 = np.zeros(len(aerogrid.data_dict['airfoils']))
         for i, airfoil in enumerate(aerogrid.data_dict['airfoils']):
             airfoil_coords = aerogrid.data_dict['airfoils'][airfoil]
             self.list_aoa_cl0[i] = get_aoacl0_from_camber(airfoil_coords[:, 0], airfoil_coords[:, 1])

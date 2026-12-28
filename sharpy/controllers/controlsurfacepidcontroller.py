@@ -167,7 +167,7 @@ class ControlSurfacePidController(controller_interface.BaseController):
             control variables.
 
         :returns: A `dict` with `structural` and `aero` time steps and control
-            input included.
+            input included, and the control command.
         """
 
         # get current state input
@@ -196,7 +196,7 @@ class ControlSurfacePidController(controller_interface.BaseController):
                                                 detail[1],
                                                 detail[2],
                                                 control_command))
-        return controlled_state
+        return controlled_state, control_command
 
     def extract_time_history(self, controlled_state):
         output = 0.0

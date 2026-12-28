@@ -61,7 +61,11 @@ class Polar:
         cd = self.cd_interp(aoa_deg)
         cm = self.cm_interp(aoa_deg)
 
-        return cl[0], cd[0], cm[0]
+        if np.ndim(aoa_deg) == 0:
+            # interp1d returns zero-dimensional arrays for scalar input
+            return cl.item(), cd.item(), cm.item()
+
+        return cl, cd, cm
 
     def get_aoa_deg_from_cl_2pi(self, cl):
 

@@ -825,6 +825,7 @@ class DynamicCoupled(BaseSolver):
             self.data.structure.connectivities,
             structural_kstep.cag(),
             self.data.aero.data_dict)
+        # the coefficient only applies to the unsteady aerodynamic (added mass) forces, not to the prescribed or runtime ones
         dynamic_struct_forces = unsteady_forces_coeff*mapping.aero2struct_force_mapping(
             aero_kstep.dynamic_forces,
             self.data.aero.struct2aero_mapping,
@@ -868,9 +869,6 @@ class DynamicCoupled(BaseSolver):
         if len(self.data.structure.dynamic_input) > 0:
             structural_kstep.unsteady_applied_forces += self.data.structure.dynamic_input[max(self.data.ts - 1, 0)]['dynamic_forces']
         structural_kstep.unsteady_applied_forces += structural_kstep.runtime_unsteady_forces
-
-        # Apply unsteady force coefficient
-        structural_kstep.unsteady_applied_forces *= unsteady_forces_coeff
 
     def relaxation_factor(self, k):
         initial = self.settings['relaxation_factor']
