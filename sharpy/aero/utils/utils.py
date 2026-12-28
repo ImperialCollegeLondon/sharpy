@@ -85,7 +85,7 @@ def local_stability_axes(dir_urel, dir_chord):
     xs = dir_urel
 
     zb = np.array([0, 0, 1.])
-    zs = algebra.cross3(algebra.cross3(dir_chord, zb), dir_urel)
+    zs = algebra.unit_vector(algebra.cross3(algebra.cross3(dir_chord, zb), dir_urel))
 
     ys = -algebra.cross3(xs, zs)
 
