@@ -57,9 +57,9 @@ class Polar:
 
     def get_coefs(self, aoa_deg):
 
-        cl = self.cl_interp(aoa_deg)
-        cd = self.cd_interp(aoa_deg)
-        cm = self.cm_interp(aoa_deg)
+        cl = np.atleast_1d(self.cl_interp(aoa_deg))
+        cd = np.atleast_1d(self.cd_interp(aoa_deg))
+        cm = np.atleast_1d(self.cm_interp(aoa_deg))
 
         return cl[0], cd[0], cm[0]
 
